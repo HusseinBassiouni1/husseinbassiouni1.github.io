@@ -280,6 +280,7 @@ const PROJECTS = [
     year: 2026,
     role: "Motion design & animation",
     tools: ["After Effects", "Illustrator", "Photoshop"],
+    credits: "Brand identity design: HomeRun Agency. Motion: Hussein Bassiouni.",
     vimeo: ["1192639753:0dae35f254"],
     cover: "img/home-run/cover.jpg",
     still: "img/home-run/04.jpg", // extra shot for the home montage
