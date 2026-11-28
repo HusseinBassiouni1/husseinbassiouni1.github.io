@@ -38,6 +38,7 @@ const PROJECTS = [
     year: 2026,
     role: "Motion design, 3D animation",
     tools: ["After Effects", "Blender", "Illustrator"],
+    credits: "Brand identity design: Amr Gad. Motion: Hussein Bassiouni.",
     vimeo: ["1250811687:b2f4d021d3"],
     cover: "img/techzone/cover.jpg",
     still: "img/techzone/01.jpg", // extra shot for the home montage
