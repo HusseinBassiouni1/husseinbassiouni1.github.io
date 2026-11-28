@@ -24,6 +24,12 @@
 
   const img = (src) => `<img class="reveal" src="${imgUrl(src)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`;
   const gallery = p.gallery.map((g) => {
+    // a written block: { label, title, text }
+    if (typeof g === "object" && !Array.isArray(g)) return `
+      <div class="g-text reveal">
+        <div><span class="mono">${esc(g.label || "")}</span>${g.title ? `<h3>${esc(g.title)}</h3>` : ""}</div>
+        <p>${esc(g.text)}</p>
+      </div>`;
     if (Array.isArray(g)) return `<div class="row reveal">${g.map((s) => `<img src="${imgUrl(s)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`).join("")}</div>`;
     if (g.startsWith("v:")) return !p.videosInGallery && p.vimeo.includes(g.slice(2)) ? "" : video(g.slice(2), false);
     return img(g);

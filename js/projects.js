@@ -147,6 +147,7 @@ const PROJECTS = [
     year: 2026,
     role: "Motion design & animation",
     tools: ["After Effects", "Illustrator", "Photoshop"],
+    credits: "Brand identity design: OBD. Motion: Hussein Bassiouni.",
     vimeo: ["1250811402"],
     cover: "img/marpick/cover.jpg",
     still: "img/marpick/15.jpg", // extra shot for the home montage
@@ -240,10 +241,8 @@ const PROJECTS = [
     role: "Motion design",
     tools: ["After Effects", "Illustrator", "Photoshop"],
     credits: "Brand design: Muhammad Shaaban. Motion: Hussein Bassiouni.",
-    // TODO: ZAT has no video yet. Using the Moasher film as a placeholder.
-    vimeo: ["1167496290"],
-    cover: "original/fc3851249094413.Y3JvcCwxMzgwLDEwODAsMzE0LDA.png",
-    coverPos: "58% 50%",
+    vimeo: ["1250830156"],
+    cover: "img/zat/cover.jpg", // the Behance thumbnail crop, cut from the full-size original
     about: [
       "Brand motion for ZAT, a Riyadh digital marketing agency built on the idea that a brand is constructed from within, strategy and structure before the surface.",
       "The identity takes Diriyah's architecture (geometric patterns, arches and rhythmic columns) into a modern system in chalk, sand and copper. The motion follows the same logic: pieces assemble like pillars, steady and deliberate.",
@@ -453,21 +452,20 @@ const PROJECTS = [
     role: "Motion design & animation",
     tools: ["After Effects", "Premiere Pro"],
     vimeo: ["1038923350", "1038923551", "1038924006"],
-    // each slide explains the film right below it, so the films sit in the gallery, not at the top
+    // each film has a short text before it, so the films sit in the gallery, not at the top
     videosInGallery: true,
     cover: "original/c9eab1214683899.Y3JvcCw4MDgsNjMyLDAsMA.png",
     about: [
       "A three-film campaign for Akma, a flip marketing funnel.",
+      "Each film tells one real story and the turning point inside it: the moment someone could have stopped, and didn't. Together the three carry the company's vision, that the hardest moment is where the comeback starts.",
     ],
     gallery: [
-      "1400_webp/c2e79f214683899.675c31f489a4f.png",
-      "1400_webp/0040be214683899.675cb183e3af9.png", // first film: Messi
+      { label: "Film 01", title: "Messi", text: "The 2022 World Cup final. Argentina and France level at 3–3 after extra time, the trophy one kick from slipping away. Messi refused to give up, led his team through the penalty shootout, and lifted the cup that sealed his place among football's greatest." },
       "v:1038923350",
-      "1400_webp/ec945b214683899.675cb183e2ce1.png", // second film: Malala
+      { label: "Film 02", title: "Malala", text: "Shot by the Taliban for speaking up for girls' education, Malala Yousafzai survived and refused to stay silent. The attack meant to quiet her carried her voice around the world, and made her a symbol of resilience and a champion for education and human rights." },
       "v:1038923551",
-      "1400_webp/0484ac214683899.675cb183e353a.png", // third film: Jamie Siminoff
+      { label: "Film 03", title: "Jamie Siminoff", text: "Jamie Siminoff pitched his smart doorbell on Shark Tank and walked away without a deal. It could have been the end. Instead he kept improving the product, and his company, Ring, became a global success, bought by Amazon for over $1 billion." },
       "v:1038924006",
-      "1400_webp/67407e214683899.675c31f4894f7.png",
     ],
   },
 ];

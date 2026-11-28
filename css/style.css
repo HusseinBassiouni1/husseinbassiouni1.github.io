@@ -321,6 +321,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .gallery img { width: 100%; height: auto; border-radius: 10px; background: var(--soft); }
 .gallery .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
 .gallery-label { padding: 0 var(--pad) 18px; color: var(--muted); }
+.g-text {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 6vw, 96px);
+  padding: clamp(28px, 5vh, 56px) 0 clamp(8px, 1.5vh, 16px); border-top: 1px solid var(--line);
+}
+.g-text:not(:first-child) { margin-top: clamp(28px, 6vh, 72px); }
+.g-text .mono { color: var(--green-deep); }
+.g-text h3 { margin: 10px 0 0; font: 700 clamp(26px, 3vw, 40px)/1.05 var(--f-display); letter-spacing: -.04em; }
+.g-text p { margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+@media (max-width: 720px) { .g-text { grid-template-columns: 1fr; } }
 
 .next {
   position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
