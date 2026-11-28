@@ -1,0 +1,74 @@
+/* Project page, rendered from PROJECTS by ?p=slug */
+(() => {
+  const slug = new URLSearchParams(location.search).get("p");
+  const i = PROJECTS.findIndex((p) => p.slug === slug);
+  if (i < 0) { location.replace("work.html"); return; }
+  const p = PROJECTS[i];
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  const n2 = (n) => String(n).padStart(2, "0");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  document.title = `${p.name} · Hussein Bassiouni`;
+  const meta = document.createElement("meta");
+  meta.name = "description"; meta.content = p.about[0];
+  document.head.appendChild(meta);
+
+  const video = (id, first) => `
+    <div class="vframe${first ? "" : " reveal"}">
+      ${cornersSVG()}
+      <div class="vframe-inner">
+        ${first ? `<img src="${coverUrl(p.cover)}" alt="" class="v-poster">` : ""}
+        ${id ? `<iframe src="${vimeoSrc(id)}" title="${esc(p.name)} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ${first ? "" : 'loading="lazy"'}></iframe>` : ""}
+      </div>
+    </div>`;
+
+  const img = (src) => `<img class="reveal" src="${imgUrl(src)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`;
+  const gallery = p.gallery.map((g) => {
+    if (Array.isArray(g)) return `<div class="row reveal">${g.map((s) => `<img src="${imgUrl(s)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`).join("")}</div>`;
+    if (g.startsWith("v:")) return !p.videosInGallery && p.vimeo.includes(g.slice(2)) ? "" : video(g.slice(2), false);
+    return img(g);
+  }).join("");
+
+  document.getElementById("project").innerHTML = `
+    <section class="p-head">
+      <div class="p-crumb mono"><a href="work.html" class="link-u" style="position:relative">← All projects</a><span>${n2(i + 1)} / ${n2(PROJECTS.length)}</span></div>
+      <h1 class="p-title">${esc(p.name)}</h1>
+      <dl class="p-meta mono">
+        <div><dt>Year</dt><dd>${p.year}</dd></div>
+        <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
+        <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
+        <div><dt>Tools</dt><dd>${p.tools.map(esc).join(", ")}</dd></div>
+      </dl>
+    </section>
+
+    ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${(p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
+
+    <section class="p-body">
+      <h2 class="reveal">About the project</h2>
+      <div class="p-about reveal">
+        ${p.about.map((t) => `<p>${esc(t)}</p>`).join("")}
+        ${p.credits ? `<div class="p-credits">${esc(p.credits)}</div>` : ""}
+      </div>
+    </section>
+
+    ${gallery ? `<p class="gallery-label mono">${p.videosInGallery ? "The films" : "Frames &amp; process"}</p><section class="gallery">${gallery}</section>` : ""}
+
+    <a class="next" href="project.html?p=${next.slug}" data-cursor="Next">
+      <div><span class="mono">Next project</span><span class="next-name">${esc(next.name)}</span></div>
+      <img src="${coverUrl(next.cover)}" alt=""${next.coverPos ? ` style="object-position:${next.coverPos}"` : ""} loading="lazy">
+    </a>`;
+
+  // first video: poster until the player is ready
+  const first = document.querySelector(".p-video .vframe-inner");
+  const fIframe = first?.querySelector("iframe");
+  const poster = first?.querySelector(".v-poster");
+  if (fIframe && poster) {
+    fIframe.style.opacity = "0";
+    fIframe.style.transition = "opacity .6s";
+    fIframe.addEventListener("load", () => { fIframe.style.opacity = "1"; setTimeout(() => poster.remove(), 700); });
+  }
+
+  // remember where we are so the grid can morph back
+  sessionStorage.setItem("hb-last", p.slug);
+  revealAll();
+})();

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>All Projects · Hussein Bassiouni</title>
+  <meta name="description" content="Brand motion, launch films and product explainers by Hussein Bassiouni.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237fe6a8'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial' font-weight='800' font-size='14' fill='%230f110e'%3EHB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Hussein Bassiouni<i>.</i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#reel" data-reel class="hide-sm">Showreel</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <button type="button" data-contact>Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>All Projects<sup id="count"></sup></h1>
+      <p>Brand motion, launch films and product explainers. Newest first.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>© <span data-year></span> Hussein Bassiouni</span>
+    <button type="button" data-contact class="link-u" style="position:relative">Get in touch ↗</button>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (() => {
+      const grid = document.getElementById("grid");
+      document.getElementById("count").textContent = String(PROJECTS.length).padStart(2, "0");
+      const total = PROJECTS.length;
+      grid.innerHTML = PROJECTS.map((p, i) => `
+        <a class="tile reveal" href="project.html?p=${p.slug}" data-slug="${p.slug}" data-cursor="View" style="transition-delay:${(i % 3) * 90}ms">
+          <div class="tile-media"><img src="${coverUrl(p.cover)}" alt="${p.name}"${p.coverPos ? ` style="object-position:${p.coverPos}"` : ""} loading="${i < 6 ? "eager" : "lazy"}" decoding="async"></div>
+          <div class="tile-label"><span class="tile-name">${p.name}</span><span class="tile-meta mono">${p.type} · ${p.year}</span></div>
+          <span class="tile-index mono">${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span>
+          <div class="tile-caption"><b>${p.name}</b><span class="mono" style="color:var(--muted)">${p.year}</span></div>
+        </a>`).join("");
+      revealAll(grid);
+
+      // the clicked cover morphs into the project's video frame
+      grid.addEventListener("click", (e) => {
+        const t = e.target.closest(".tile");
+        if (!t) return;
+        t.querySelector(".tile-media").style.viewTransitionName = "media";
+        sessionStorage.setItem("hb-last", t.dataset.slug);
+      });
+      // coming back: morph the video frame back into its tile
+      addEventListener("pagereveal", (e) => {
+        const slug = sessionStorage.getItem("hb-last");
+        if (!e.viewTransition || !slug) return;
+        const t = grid.querySelector(`[data-slug="${slug}"]`);
+        if (!t) return;
+        t.style.transition = "none";
+        t.classList.add("in");
+        t.querySelector(".tile-media").style.viewTransitionName = "media";
+        e.viewTransition.finished.finally(() => (t.querySelector(".tile-media").style.viewTransitionName = ""));
+      });
+      // bfcache restore: clear any leftover name
+      addEventListener("pageshow", () => grid.querySelectorAll(".tile-media").forEach((m) => (m.style.viewTransitionName = "")));
+    })();
+  </script>
+</body>
+</html>

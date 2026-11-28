@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hussein Bassiouni · Product & Brand Motion Designer</title>
+  <meta name="description" content="Portfolio of Hussein Bassiouni, a product and brand motion designer. Showreel, brand motion, launch films and product explainers.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237fe6a8'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial' font-weight='800' font-size='14' fill='%230f110e'%3EHB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net">
+  <link rel="preconnect" href="https://player.vimeo.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="home">
+    <header class="site-header">
+      <span class="mono" style="color:var(--muted)"><span class="rec-dot" style="display:inline-block;margin-right:8px;vertical-align:1px"></span>Available for freelance &amp; full-time</span>
+      <nav class="nav" aria-label="Main">
+        <a href="work.html">Work</a>
+        <button type="button" data-contact>Contact</button>
+      </nav>
+    </header>
+
+    <div>
+      <div class="hero-head">
+        <h1 class="hero-name" aria-label="Hussein Bassiouni"></h1>
+        <p class="hero-role mono"><b>Product &amp; Brand</b> Motion Designer</p>
+      </div>
+
+      <div class="stage">
+        <div class="frame" id="frame">
+          <button class="frame-btn" type="button" aria-label="Play showreel">
+            <div class="frame-screen" id="screen"></div>
+            <div class="frame-veil" aria-hidden="true"></div>
+            <div class="hud mono" aria-hidden="true">
+              <span class="tl"><span class="rec-dot"></span>REC</span>
+              <span class="tr">Showreel <span data-year></span></span>
+              <span class="bl title" id="hud-title"></span>
+              <span class="br" id="tc">00:00:00:00</span>
+            </div>
+            <span class="play-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#0f110e"/></svg></span>
+            <span class="play-label mono" aria-hidden="true">Play showreel<span id="reel-length"></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="home-links" aria-label="Sections">
+      <button type="button" id="reel-link" data-cursor="Play"><span>Showreel <span class="arrow">↗</span></span><span class="meta">Watch</span></button>
+      <a href="work.html" data-cursor="View"><span>All Projects <span class="arrow">↗</span></span><span class="meta" id="count"></span></a>
+      <button type="button" data-contact data-cursor="Say hi"><span>Contact <span class="arrow">↗</span></span><span class="meta">Say hello</span></button>
+    </nav>
+  </main>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
