@@ -14,6 +14,13 @@ python -m http.server 5173 --directory Portfolio-Website
 ```
 Then open http://localhost:5173
 
-## Put it online (free)
-Drag the `Portfolio-Website` folder onto https://app.netlify.com/drop — done.
-Add your own domain later from the Netlify dashboard.
+## Online
+Live at https://husseinbassiouni1.github.io (GitHub Pages, served from the `main` branch).
+To update it, commit and push from this folder; the site rebuilds in about a minute:
+```
+git add -A
+git commit -m "Update"
+git push
+```
+A custom domain can be added later under the repo's Settings → Pages.
+(Netlify was dropped: `*.netlify.app` doesn't open from Egypt.)
