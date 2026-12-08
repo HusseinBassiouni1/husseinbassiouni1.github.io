@@ -20,14 +20,16 @@
   /* ---- montage shots: each project's cover, plus a hand-picked `still` where one is set ---- */
   const shots = [];
   PROJECTS.forEach((p) => {
-    shots.push({ src: coverUrl(p.cover), name: p.name });
-    if (p.still) shots.push({ src: imgUrl(p.still), name: p.name });
+    shots.push({ src: thumbUrl(p, "reel"), full: coverUrl(p.cover), name: p.name });
+    if (p.still) shots.push({ src: thumbUrl(p, "still"), full: imgUrl(p.still), name: p.name });
   });
   // interleave so the same project never cuts to itself
   const order = shots.filter((_, i) => i % 2 === 0).concat(shots.filter((_, i) => i % 2 === 1));
   const imgs = order.map((s) => {
     const im = new Image();
-    im.alt = ""; im.decoding = "async"; im.src = s.src; im.dataset.name = s.name;
+    im.alt = ""; im.decoding = "async"; im.dataset.name = s.name;
+    im.addEventListener("error", () => { if (im.src !== new URL(s.full, location.href).href) im.src = s.full; }, { once: true });
+    im.src = s.src;
     screen.appendChild(im);
     return im;
   });

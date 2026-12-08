@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--green-deep); outline-offset: 4px; border-radius: 6px; }
 
 .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.show-sm { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- page transitions (Chrome / Edge / Safari 18+) ---------- */
@@ -352,7 +353,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (max-width: 720px) {
   .nav { gap: 18px; }
-  .nav .hide-sm { display: none; }
+  .nav .hide-sm, .hide-sm { display: none; }
+  .show-sm { display: inline; }
+  /* home: the viewfinder fills the space between the name and the links, so there is no empty gap */
+  .home .hero { display: flex; flex-direction: column; }
+  .home .stage { flex: 1; place-items: stretch; padding-top: 22px; padding-bottom: 26px; }
+  .home .frame { aspect-ratio: auto; min-height: 62vw; }
+  /* small frame: no timecode (it collided with the play label), tighter play button */
+  .hud .br { display: none; }
+  .play-hint { width: 60px; }
+  .play-label { top: calc(50% + 44px); font-size: 11px; }
   .home-links { grid-template-columns: 1fr; }
   .home-links > * + * { border-left: 0; border-top: 1px solid var(--line); }
   .frame-screen, .hud { inset: 10px; }

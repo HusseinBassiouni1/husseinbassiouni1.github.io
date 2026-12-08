@@ -85,7 +85,7 @@ const Reel = (() => {
   const open = ({ from = null, poster: posterSrc = "", id = SITE.showreelVimeo, closed = null } = {}) => {
     if (isOpen) return;
     isOpen = true; origin = from; onClose = closed;
-    poster.src = posterSrc || coverUrl(PROJECTS[0].cover);
+    poster.src = posterSrc || thumbUrl(PROJECTS[0], "reel");
     box.classList.remove("loaded");
     root.classList.add("open");
     lock(true);

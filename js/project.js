@@ -61,7 +61,7 @@
 
     <a class="next" href="project.html?p=${next.slug}" data-cursor="Next">
       <div><span class="mono">Next project</span><span class="next-name">${esc(next.name)}</span></div>
-      <img src="${coverUrl(next.cover)}" alt=""${next.coverPos ? ` style="object-position:${next.coverPos}"` : ""} loading="lazy">
+      <img src="${thumbUrl(next)}" ${fallback(coverUrl(next.cover))} alt=""${next.coverPos ? ` style="object-position:${next.coverPos}"` : ""} loading="lazy">
     </a>`;
 
   // first video: poster until the player is ready

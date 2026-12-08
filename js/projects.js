@@ -12,6 +12,10 @@
 
   still (optional): one extra clean image for the home page montage.
   Leave it out if the project has no good one (storyboards and text slides look random there).
+
+  After adding or changing a cover or still, run:  python tools/make-thumbs.py
+  It writes small WebP copies to img/thumbs/ (the grid and home montage use those;
+  until they exist the site falls back to the full-size cover).
 */
 
 const SITE = {
@@ -508,3 +512,7 @@ const PROJECTS = [
 const own = (p) => /^(https?:|img\/)/.test(p);
 const imgUrl = (p) => (own(p) ? p : IMG + p);
 const coverUrl = (p) => (own(p) ? p : COVER + p);
+// small WebP copies made by tools/make-thumbs.py: "" = grid tile, "reel" / "still" = home montage
+const thumbUrl = (p, kind = "") => `img/thumbs/${p.slug}${kind ? "-" + kind : ""}.webp`;
+// if a thumbnail is missing, swap to the full-size image once
+const fallback = (src) => `onerror="this.onerror=null;this.src='${src}'"`;
