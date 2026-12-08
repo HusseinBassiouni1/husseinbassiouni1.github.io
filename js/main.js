@@ -196,6 +196,44 @@ const revealAll = (root = document) => {
   items.forEach((i) => io.observe(i));
 };
 
+/* ---------------------------------------------------------------- project tiles */
+// renders tiles into `grid`; clicking one morphs its cover into the project's video frame
+const renderTiles = (grid, list, { eager = 6 } = {}) => {
+  const total = PROJECTS.length;
+  const n2 = (n) => String(n).padStart(2, "0");
+  grid.innerHTML = list.map((p, i) => {
+    const k = PROJECTS.indexOf(p);
+    return `
+    <a class="tile reveal" href="project.html?p=${p.slug}" data-slug="${p.slug}" data-cursor="View" style="transition-delay:${(i % 3) * 90}ms">
+      <div class="tile-media"><img src="${thumbUrl(p)}" ${fallback(coverUrl(p.cover))} alt="${p.name}"${p.coverPos ? ` style="object-position:${p.coverPos}"` : ""} loading="${i < eager ? "eager" : "lazy"}" decoding="async"></div>
+      <div class="tile-label"><span class="tile-name">${p.name}</span><span class="tile-meta mono">${p.type} · ${p.year}</span></div>
+      <span class="tile-index mono">${n2(k + 1)} / ${n2(total)}</span>
+      <div class="tile-caption"><b>${p.name}</b><span class="mono" style="color:var(--muted)">${p.year}</span></div>
+    </a>`;
+  }).join("");
+  revealAll(grid);
+
+  grid.addEventListener("click", (e) => {
+    const t = e.target.closest(".tile");
+    if (!t) return;
+    t.querySelector(".tile-media").style.viewTransitionName = "media";
+    sessionStorage.setItem("hb-last", t.dataset.slug);
+  });
+  // coming back: morph the video frame back into its tile
+  addEventListener("pagereveal", (e) => {
+    const slug = sessionStorage.getItem("hb-last");
+    if (!e.viewTransition || !slug) return;
+    const t = grid.querySelector(`[data-slug="${slug}"]`);
+    if (!t) return;
+    t.style.transition = "none";
+    t.classList.add("in");
+    t.querySelector(".tile-media").style.viewTransitionName = "media";
+    e.viewTransition.finished.finally(() => (t.querySelector(".tile-media").style.viewTransitionName = ""));
+  });
+  // bfcache restore: clear any leftover name
+  addEventListener("pageshow", () => grid.querySelectorAll(".tile-media").forEach((m) => (m.style.viewTransitionName = "")));
+};
+
 /* ---------------------------------------------------------------- shared bits */
 const cornersSVG = () => `
   <div class="corners" aria-hidden="true"><i class="c-tl"></i><i class="c-tr"></i><i class="c-br"></i><i class="c-bl"></i></div>`;

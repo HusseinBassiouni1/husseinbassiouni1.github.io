@@ -8,6 +8,11 @@
   const btn = frame.querySelector(".frame-btn");
   document.getElementById("count").textContent = `${String(PROJECTS.length).padStart(2, "0")} projects`;
 
+  /* ---- selected work under the hero ---- */
+  const featured = SITE.featured.map((s) => PROJECTS.find((p) => p.slug === s)).filter(Boolean);
+  renderTiles(document.getElementById("featured"), featured, { eager: 0 });
+  revealAll(document.querySelector(".featured .section-head"));
+
   frame.insertAdjacentHTML("beforeend", cornersSVG());
   const corners = [...frame.querySelectorAll(".corners i")];
 

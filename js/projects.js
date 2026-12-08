@@ -22,6 +22,7 @@ const SITE = {
   name: "Hussein Bassiouni",
   title: "Product & Brand Motion Designer",
   showreelVimeo: "1250816825",
+  featured: ["techzone", "raneen", "marpick", "home-run"], // "Selected work" on the home page, in this order
   contact: [
     { label: "Email",     value: "hubassiounii@gmail.com",        url: "mailto:hubassiounii@gmail.com" },
     { label: "Behance",   value: "behance.net/hussein_bassiouni", url: "https://www.behance.net/hussein_bassiouni" },
