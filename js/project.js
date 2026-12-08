@@ -49,11 +49,20 @@
 
     ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${(p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
 
-    <section class="p-body">
-      <h2 class="reveal">About the project</h2>
-      <div class="p-about reveal">
-        ${p.about.map((t) => `<p>${esc(t)}</p>`).join("")}
-        ${p.credits ? `<div class="p-credits">${esc(p.credits)}</div>` : ""}
+    <section class="p-short">
+      <div class="p-short-head reveal">
+        <span class="kicker hand">in short</span>
+        <p class="p-lead">${esc(p.short || p.about[0])}</p>
+      </div>
+      ${p.points ? `<ul class="icards icards-${Math.min(p.points.length, 3)}">${p.points.map((pt, k) => `
+        <li class="reveal" style="transition-delay:${k * 90}ms"><i data-doodle="${pt.icon}" style="--delay:${.15 + k * .2}s"></i><b>${esc(pt.label)}</b><span>${esc(pt.text)}</span></li>`).join("")}
+      </ul>` : ""}
+      <div class="p-foot reveal">
+        ${p.credits ? `<p class="p-credits"><i data-doodle="users"></i><span>${esc(p.credits)}</span></p>` : ""}
+        <details class="p-more">
+          <summary><span class="hand">read the full story</span><i data-doodle="arrow-down"></i></summary>
+          <div class="p-about">${p.about.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+        </details>
       </div>
     </section>
 
@@ -77,4 +86,5 @@
   // remember where we are so the grid can morph back
   sessionStorage.setItem("hb-last", p.slug);
   revealAll();
+  hydrateDoodles();
 })();

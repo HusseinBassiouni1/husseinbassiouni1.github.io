@@ -10,6 +10,9 @@
     ["a.png", "b.png"]           -> images side by side
     "v:123456789"                -> a Vimeo video
 
+  short + points: the project in one line and 1-3 icon points (icon names from js/doodles.js).
+  about: the full story, shown folded under "Read the full story".
+
   still (optional): one extra clean image for the home page montage.
   Leave it out if the project has no good one (storyboards and text slides look random there).
 
@@ -23,6 +26,14 @@ const SITE = {
   title: "Product & Brand Motion Designer",
   showreelVimeo: "1250816825",
   featured: ["techzone", "raneen", "marpick", "home-run"], // "Selected work" on the home page, in this order
+  // Brands slider on the home page: [file in img/brands/ (colour .svg + black -mono.svg), name, width/height of the logo]
+  brands: [
+    ["kia", "Kia", 4.23], ["trident", "Trident", 4.23], ["raneen", "Raneen", 2.21], ["obd", "OBD", 5.0],
+    ["elbatt", "Elbatt", 1.17], ["innovadigits", "innovaDigits", 6.26], ["rush-brush", "Rush Brush", 12.1],
+    ["fkretk", "Fkretk", 2.97], ["home-run", "Home Run", 1.76], ["wasatah", "Wasatah Capital", 1.36],
+    ["heaven-beach", "Heaven Beach", 3.94], ["akma", "The Akma", 0.98], ["daad", "Daad", 1.19],
+    ["rawabt", "Rawabt", 3.55], ["mohrek", "Mohrek", 0.65], ["devailo", "Devailo", 3.74], ["woodiex", "Woodiex", 5.11],
+  ],
   contact: [
     { label: "Email",     value: "hubassiounii@gmail.com",        url: "mailto:hubassiounii@gmail.com" },
     { label: "Behance",   value: "behance.net/hussein_bassiouni", url: "https://www.behance.net/hussein_bassiouni" },
@@ -47,6 +58,12 @@ const PROJECTS = [
     vimeo: ["1250811687:b2f4d021d3"],
     cover: "img/techzone/cover.jpg",
     still: "img/techzone/01.jpg", // extra shot for the home montage
+    short: "Brand film for a cybersecurity company.",
+    points: [
+      { icon: "bulb", label: "Idea", text: "One dot grows into the T. The logo explains itself." },
+      { icon: "layers", label: "System", text: "Black space, one orange gradient, a 3D T from Blender." },
+      { icon: "play", label: "Motion", text: "Slow, precise, calm. It feels secure." },
+    ],
     about: [
       "A brand identity film for Techzone, a cybersecurity company whose promise is simple: securing what you value, where innovation meets protection.",
       "The idea. The whole identity grows from one point. Three forces, knowledge, customer and impact, pull out from a single core and meet again to form the T. The film starts exactly there: a dot, three lines, a grid, and the mark assembling itself piece by piece, so the logo's meaning is explained without a single word of voiceover.",
@@ -81,6 +98,12 @@ const PROJECTS = [
     vimeo: ["1250811207"],
     cover: "img/raneen/cover.jpg",
     still: "img/raneen/02.jpg", // extra shot for the home montage
+    short: "A whole retail rebrand in 30 seconds.",
+    points: [
+      { icon: "puzzle", label: "Challenge", text: "Dozens of pages, 30 seconds, no slideshow." },
+      { icon: "bulb", label: "Idea", text: "Told through the designer's own files and folders." },
+      { icon: "brush", label: "Look", text: "Bold red, clean white, flat like the brand." },
+    ],
     about: [
       "A case film for Raneen, an electronics and home appliance retailer, presenting its complete rebrand: identity, website, exterior signage and retail store design.",
       "The challenge. A rebrand like this is dozens of pages: guidelines, colour strategy, grids, signage specs and store drawings. The film had to show the size of the work in about 30 seconds without turning into a slideshow.",
@@ -109,6 +132,12 @@ const PROJECTS = [
     tools: ["After Effects", "Illustrator"],
     vimeo: ["1236641503"],
     cover: "original/7a6029257210873.Y3JvcCwxMzA5LDEwMjQsMTEzLDA.png",
+    short: "An app that puts your phone in your browser.",
+    points: [
+      { icon: "puzzle", label: "Challenge", text: "Explain a multi-device app in under a minute." },
+      { icon: "bulb", label: "Idea", text: "A rope links every device and carries each cut." },
+      { icon: "brush", label: "Look", text: "Warm problem, calm dark fix, kinetic type." },
+    ],
     about: [
       "An explainer film for iRopit, an app and Chrome extension that brings your phone's messages, calls and notifications to your browser.",
       "The challenge was to explain a multi-device product in under a minute without overwhelming anyone. The film moves from the problem (notifications flooding in) to the fix (everything in one place), held together by a rope-and-node motif that links the devices and carries every transition. Warm gradients for the problem, deep dark scenes for the solution, and kinetic type with a calm, confident rhythm.",
@@ -128,6 +157,12 @@ const PROJECTS = [
     credits: "Product & brand design: OBD. Motion: Hussein Bassiouni.",
     vimeo: ["1250811277"],
     cover: "img/rush-brush/cover.jpg",
+    short: "Hair tools, from first sketch to the store.",
+    points: [
+      { icon: "pencil", label: "Story", text: "Sketch, 3D, factory, shelf." },
+      { icon: "eye", label: "Look", text: "Monochrome, so the products stay the hero." },
+      { icon: "gauge", label: "Pace", text: "Fast through the process, calm at the reveal." },
+    ],
     about: [
       "A case film for Rush Brush, a hair tools and hair care brand, telling how its products went from a first sketch to a real store.",
       "The story. Most product films only show the finished thing. This one shows the whole journey: the brand mark, the mood and the people it is made for, hand sketches of the straightener, dryer and hot brush, 3D development on screen, a map from design to manufacturing in China, and finally the products, packaging, shopping bags and the store.",
@@ -157,6 +192,12 @@ const PROJECTS = [
     vimeo: ["1250811402"],
     cover: "img/marpick/cover.jpg",
     still: "img/marpick/15.jpg", // extra shot for the home montage
+    short: "A delivery brand: “You mark. We pick.”",
+    points: [
+      { icon: "bulb", label: "Idea", text: "It never stands still, like a delivery." },
+      { icon: "layers", label: "System", text: "Grid, Arabic + Latin marks, purple and yellow." },
+      { icon: "globe", label: "World", text: "Boxes, scooters, the app, a billboard." },
+    ],
     about: [
       "A brand identity film for Marpick, a logistics and delivery company whose promise is to always deliver more than expected. Its line: \"You mark. We pick.\"",
       "The idea. Delivery is about movement, so the film never stands still. It opens on a dark highway at night with headlights passing, then cuts hard to the bilingual logo in Arabic and English, like a package arriving.",
@@ -193,6 +234,12 @@ const PROJECTS = [
     cover: "original/de559c252189575.Y3JvcCwxNjQ2LDEyODcsNjkyLDI0NA.jpeg",
     still: "1400_webp/ad8754252189575.6a491a37453c0.png", // extra shot for the home montage
     coverPos: "68% 50%",
+    short: "Fruity sparkling water with a loud personality.",
+    points: [
+      { icon: "stars", label: "Feel", text: "Fizzy, bouncy, playful." },
+      { icon: "cube", label: "3D", text: "Cans built and animated in Blender." },
+      { icon: "users", label: "Family", text: "Every flavour its own colour, one lineup." },
+    ],
     about: [
       "Brand motion for Poco Loco, a fruity sparkling water with a loud, playful identity.",
       "Each flavour has its own colour and character, so the motion had to feel just as fizzy: bouncing characters, cans built and animated in Blender, and a rhythm that keeps the whole lineup feeling like one family.",
@@ -249,6 +296,12 @@ const PROJECTS = [
     credits: "Brand design: Muhammad Shaaban. Motion: Hussein Bassiouni.",
     vimeo: ["1250830156"],
     cover: "img/zat/cover.jpg", // the Behance thumbnail crop, cut from the full-size original
+    short: "A Riyadh agency that builds brands from within.",
+    points: [
+      { icon: "home", label: "Idea", text: "Diriyah's arches and columns, made modern." },
+      { icon: "brush", label: "Look", text: "Chalk, sand and copper." },
+      { icon: "layers", label: "Motion", text: "Pieces stack up like pillars. Steady." },
+    ],
     about: [
       "Brand motion for ZAT, a Riyadh digital marketing agency built on the idea that a brand is constructed from within, strategy and structure before the surface.",
       "The identity takes Diriyah's architecture (geometric patterns, arches and rhythmic columns) into a modern system in chalk, sand and copper. The motion follows the same logic: pieces assemble like pillars, steady and deliberate.",
@@ -290,6 +343,12 @@ const PROJECTS = [
     vimeo: ["1192639753:0dae35f254"],
     cover: "img/home-run/cover.jpg",
     still: "img/home-run/04.jpg", // extra shot for the home montage
+    short: "A marketing agency with a baseball heart.",
+    points: [
+      { icon: "bulb", label: "Idea", text: "Every campaign is a pitch, every result a hit." },
+      { icon: "layers", label: "System", text: "Stitches in the U, 4 tone pillars, 5 colours." },
+      { icon: "globe", label: "World", text: "Social posts, cards, a mug, the site, the app." },
+    ],
     about: [
       "A visual identity film for Home Run, a marketing agency that builds smart, results-driven work, from branding and content to digital campaigns and social media. Its line: \"Strategy in every pitch, home run in every hit.\"",
       "The idea. The whole brand runs on a baseball metaphor: every campaign starts with a strategic pitch and ends with a hit. So the film opens inside a stadium, with illustrated players pitching and swinging over bold kinetic type (Build to convert, Data driven, Quality that performs) until it lands on the Home Run moment and the logo.",
@@ -323,6 +382,11 @@ const PROJECTS = [
     vimeo: ["1167496290"],
     cover: "original/b305d3239272803.Y3JvcCwyMjkxLDE3OTEsNTYsMA.png",
     still: "1400_webp/85a239239272803.69384ec29586f.png", // extra shot for the home montage
+    short: "Saudi–Egyptian marketing, built for growth.",
+    points: [
+      { icon: "signature", label: "Mark", text: "An M whose angles form an arrow." },
+      { icon: "arrow-up-right", label: "Motion", text: "Every transition moves forward." },
+    ],
     about: [
       "Brand motion for Moasher, a Saudi–Egyptian digital marketing company focused on sales growth and online presence.",
       "The logo is a monogram built from the letter M, whose inner angles meet to form an abstract arrow. The motion is built around that idea: direction, progress and forward movement in every transition.",
@@ -363,6 +427,11 @@ const PROJECTS = [
     cover: "original/ba034b237175813.Y3JvcCwxMTUxLDkwMSwzMjIsMA.png",
     still: "1400_webp/643cd0237175813.690bcb5e039f4.png", // extra shot for the home montage
     coverPos: "42% 50%",
+    short: "A visual identity that moves as one system.",
+    points: [
+      { icon: "signature", label: "Mark", text: "The logo, brought to life." },
+      { icon: "layers", label: "System", text: "Type and patterns move together." },
+    ],
     about: [
       "Brand motion for the I Diwan visual identity: the logo, type and patterns brought to life as one moving system.",
     ],
@@ -395,6 +464,11 @@ const PROJECTS = [
     tools: ["After Effects", "Premiere Pro"],
     vimeo: ["1110309488"],
     cover: "original/d9fbdf232609275.Y3JvcCwxMzA5LDEwMjQsMTE2LDA.png",
+    short: "A collage film for Irtqaa agency, made for Salla.",
+    points: [
+      { icon: "pencil", label: "Storyboard", text: "Drawn first, tuned along the way." },
+      { icon: "scissors", label: "Style", text: "Cut-paper collage, built by hand." },
+    ],
     about: [
       "A collage motion film made for Irtqaa agency for Salla.",
       "Below: the storyboard (some scenes changed along the way to fit better) and the graphics built for the film.",
@@ -422,6 +496,11 @@ const PROJECTS = [
     tools: ["After Effects", "Premiere Pro"],
     vimeo: ["1080588872"],
     cover: "original/6107f8224918607.Y3JvcCwxNDA4LDExMDEsMCwxMw.png",
+    short: "A launch film for a Saudi creative-tech brand.",
+    points: [
+      { icon: "bolt", label: "Brief", text: "30–40 seconds, no voiceover, almost no text." },
+      { icon: "bulb", label: "Idea", text: "Glitchy and futuristic, still clean." },
+    ],
     about: [
       "A launch film for Rawabt, a Saudi brand that bridges creativity and technology.",
       "The brief: grab attention in 30–40 seconds and explain the services visually, with no voiceover and almost no text. The answer was a high-energy, glitch-driven film that feels futuristic and cinematic while staying clean and professional.",
@@ -453,6 +532,11 @@ const PROJECTS = [
     tools: ["After Effects", "Blender", "Premiere Pro"],
     vimeo: ["1079591300"],
     cover: "original/98988d224708059.Y3JvcCwxNDA5LDExMDIsMCwxMA.png",
+    short: "A black hole, modelled and rendered in Blender.",
+    points: [
+      { icon: "pencil", label: "From", text: "Storyboard to final frame." },
+      { icon: "cube", label: "3D", text: "Modelled and rendered in Blender." },
+    ],
     about: [
       "A cinematic motion piece built around a black hole modelled and rendered in Blender, from storyboard to final frames.",
     ],
@@ -478,6 +562,10 @@ const PROJECTS = [
     tools: ["After Effects", "Photoshop", "Illustrator", "Premiere Pro"],
     vimeo: ["1050547766", "1050547838"],
     cover: "original/2fde1c217777801.Y3JvcCwxNDAyLDEwOTYsMCwxMw.png",
+    short: "Cut paper, texture and photos, moved by hand.",
+    points: [
+      { icon: "scissors", label: "Style", text: "Collage pieces, animated frame by frame." },
+    ],
     about: [
       "A selection of collage-style motion pieces: cut paper, texture and photography moved by hand.",
     ],
@@ -494,16 +582,21 @@ const PROJECTS = [
     // each film has a short text before it, so the films sit in the gallery, not at the top
     videosInGallery: true,
     cover: "original/c9eab1214683899.Y3JvcCw4MDgsNjMyLDAsMA.png",
+    short: "Three films. Three comebacks.",
+    points: [
+      { icon: "flag", label: "Idea", text: "The moment someone could stop, and didn't." },
+      { icon: "play", label: "Films", text: "Messi, Malala and Ring's founder." },
+    ],
     about: [
       "A three-film campaign for Akma, a flip marketing funnel.",
       "Each film tells one real story and the turning point inside it: the moment someone could have stopped, and didn't. Together the three carry the company's vision, that the hardest moment is where the comeback starts.",
     ],
     gallery: [
-      { label: "Film 01", title: "Messi", text: "The 2022 World Cup final. Argentina and France level at 3–3 after extra time, the trophy one kick from slipping away. Messi refused to give up, led his team through the penalty shootout, and lifted the cup that sealed his place among football's greatest." },
+      { label: "Film 01", title: "Messi", text: "World Cup final, 3–3. One kick from losing it all. He didn't give up." },
       "v:1038923350",
-      { label: "Film 02", title: "Malala", text: "Shot by the Taliban for speaking up for girls' education, Malala Yousafzai survived and refused to stay silent. The attack meant to quiet her carried her voice around the world, and made her a symbol of resilience and a champion for education and human rights." },
+      { label: "Film 02", title: "Malala", text: "Shot for speaking up for girls' education. She survived, and got louder." },
       "v:1038923551",
-      { label: "Film 03", title: "Jamie Siminoff", text: "Jamie Siminoff pitched his smart doorbell on Shark Tank and walked away without a deal. It could have been the end. Instead he kept improving the product, and his company, Ring, became a global success, bought by Amazon for over $1 billion." },
+      { label: "Film 03", title: "Jamie Siminoff", text: "No deal on Shark Tank. He kept going. Amazon bought Ring for over $1 billion." },
       "v:1038924006",
     ],
   },

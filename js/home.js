@@ -6,12 +6,29 @@
   const tcEl = document.getElementById("tc");
   const hud = frame.querySelector(".hud");
   const btn = frame.querySelector(".frame-btn");
-  document.getElementById("count").textContent = `${String(PROJECTS.length).padStart(2, "0")} projects`;
+  document.getElementById("count").textContent = `${PROJECTS.length} projects`;
 
   /* ---- selected work under the hero ---- */
   const featured = SITE.featured.map((s) => PROJECTS.find((p) => p.slug === s)).filter(Boolean);
   renderTiles(document.getElementById("featured"), featured, { eager: 0 });
-  revealAll(document.querySelector(".featured .section-head"));
+
+  /* ---- brands slider: black logos, real colours on hover; two copies of the list loop seamlessly ---- */
+  const marquee = document.getElementById("brands");
+  if (marquee && SITE.brands) {
+    const H = 58; // base logo height (px); wide logos get shorter, tall ones taller, so they all feel the same size
+    const item = ([file, name, r], copy) => {
+      const h = Math.min(H * 1.3, H / Math.pow(r, 0.42)), w = h * r;
+      return `<li class="brand" style="--w:${w.toFixed(1)};--h:${h.toFixed(1)}">
+        <img class="b-mono" src="img/brands/${file}-mono.svg" alt="${copy ? "" : name}" loading="lazy" decoding="async">
+        <img class="b-col" src="img/brands/${file}.svg" alt="" loading="lazy" decoding="async"></li>`;
+    };
+    const list = (copy) => `<ul class="brand-list"${copy ? ' aria-hidden="true"' : ""}>${SITE.brands.map((b) => item(b, copy)).join("")}</ul>`;
+    const track = marquee.querySelector(".marquee-track");
+    track.innerHTML = list(false) + list(true);
+    const setSpeed = () => track.style.setProperty("--dur", `${(track.scrollWidth / 2 / 60).toFixed(1)}s`); // ~60 px per second
+    setSpeed(); addEventListener("resize", setSpeed);
+  }
+  revealAll(document.querySelector("body"));
 
   frame.insertAdjacentHTML("beforeend", cornersSVG());
   const corners = [...frame.querySelectorAll(".corners i")];
@@ -84,10 +101,27 @@
     [{ transform: "translateY(105%)" }, { transform: "translateY(0)" }],
     { duration: 1000 * k || 1, delay: (150 + i * 32) * k, easing: EASE_OUT, fill: "forwards" }));
 
-  document.querySelectorAll(".hero-role, .site-header, .home-links").forEach((el, i) => el.animate(
+  document.querySelectorAll(".site-header, .hero-text .kicker, .hero-role, .hero-line, .hero-cta").forEach((el, i) => el.animate(
     [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-    { duration: 900 * k || 1, delay: (700 + i * 120) * k, easing: EASE_OUT, fill: "backwards" }));
+    { duration: 900 * k || 1, delay: (i < 3 ? 100 + i * 120 : 700 + i * 120) * k, easing: EASE_OUT, fill: "backwards" }));
 
+  /* ---- hero art: photo, doodles that float and follow the pointer a little ---- */
+  const art = document.querySelector(".hero-art");
+  const portrait = document.getElementById("portrait");
+  portrait.insertAdjacentHTML("beforeend", cornersSVG());
+  art.style.setProperty("--k", k);
+  if (finePointer && !reduceMotion) {
+    let px = 0, py = 0, cx = 0, cy = 0;
+    addEventListener("pointermove", (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+    (function drift() {
+      cx += (px - cx) * 0.07; cy += (py - cy) * 0.07;
+      art.style.setProperty("--px", cx.toFixed(4)); art.style.setProperty("--py", cy.toFixed(4));
+      requestAnimationFrame(drift);
+    })();
+  }
+
+  /* ---- showreel viewfinder: builds itself when it scrolls into view ---- */
+  const startReel = () => {
   // corners snap in from the centre of the frame, then settle into place
   corners.forEach((c, i) => {
     const sx = i === 0 || i === 3 ? 1 : -1, sy = i < 2 ? 1 : -1;
@@ -95,19 +129,21 @@
       [{ transform: `translate(${sx * 46}vw, ${sy * 18}vw) scale(0)`, opacity: 0 },
        { transform: `translate(${sx * 2}vw, ${sy * 1}vw) scale(1)`, opacity: 1, offset: .6 },
        { transform: "translate(0, 0) scale(1)", opacity: 1 }],
-      { duration: 1100 * k || 1, delay: (450 + i * 70) * k, easing: EASE_OUT, fill: "forwards" });
+      { duration: 1100 * k || 1, delay: (50 + i * 70) * k, easing: EASE_OUT, fill: "forwards" });
   });
 
   firstReady.then(() => {
     const open = screen.animate(
       [{ clipPath: "inset(50% 50% 50% 50% round 6px)" }, { clipPath: "inset(49.6% 0% 49.6% 0% round 6px)", offset: .45 }, { clipPath: "inset(0% 0% 0% 0% round 6px)" }],
-      { duration: 1300 * k || 1, delay: 1050 * k, easing: EASE_IO, fill: "forwards" });
-    setTimeout(() => { play(); tcGo(); }, 1050 * k + 250 * k);
+      { duration: 1300 * k || 1, delay: 500 * k, easing: EASE_IO, fill: "forwards" });
+    setTimeout(() => { play(); tcGo(); }, 750 * k);
     open.finished.then(() => {
       hud.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, fill: "forwards" });
       frame.classList.add("ready");
     });
   });
+  };
+  onceInView([frame], startReel, "0px 0px -25% 0px");
 
   /* ---- tilt toward the pointer ---- */
   if (finePointer && !reduceMotion) {
@@ -125,16 +161,19 @@
   }
 
   /* ---- showreel ---- */
-  const openReel = () => {
+  const openReel = (e) => {
+    const r = screen.getBoundingClientRect();
+    const seen = frame.classList.contains("ready") && r.bottom > 0 && r.top < innerHeight;
     pause(); tcStop();
-    Reel.open({ from: screen, poster: imgs[idx]?.src, closed: () => { play(); tcGo(); } });
+    Reel.open({ from: seen ? screen : e?.currentTarget, poster: imgs[idx]?.src || thumbUrl(PROJECTS[0], "reel"),
+      closed: () => { if (frame.classList.contains("ready")) { play(); tcGo(); } } });
   };
   btn.addEventListener("click", openReel);
 
   // reel length under the play button, read from Vimeo (e.g. "0:52")
   fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${SITE.showreelVimeo.replace(":", "/")}`)
     .then((r) => r.json())
-    .then(({ duration: d }) => { if (d) document.getElementById("reel-length").textContent = `${Math.floor(d / 60)}:${String(d % 60).padStart(2, "0")}`; })
+    .then(({ duration: d }) => { if (d) document.querySelectorAll("[data-reel-length]").forEach((n) => (n.textContent = `${Math.floor(d / 60)}:${String(d % 60).padStart(2, "0")}`)); })
     .catch(() => {});
   document.getElementById("reel-link").addEventListener("click", openReel);
 

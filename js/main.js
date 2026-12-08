@@ -40,8 +40,34 @@ const Cursor = (() => {
   return { set(text) { if (text) { label.textContent = text; el.classList.add("is-big"); } else el.classList.remove("is-big"); } };
 })();
 
+/* ---------------------------------------------------------------- smooth scroll (Lenis) */
+// The wheel follows the hand right away and only smooths the last bit (lerp), so it stays quick and
+// responsive. Clicked links (e.g. "Showreel") glide with an ease-in-out curve. Touch stays native.
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // ease-in-out cubic
+const lenis = !reduceMotion && typeof Lenis !== "undefined"
+  ? new Lenis({
+      lerp: 0.16,            // 0..1: higher = snappier, lower = floatier
+      wheelMultiplier: 1.15, // a little more distance per wheel notch
+      anchors: { duration: 0.9, easing: easeInOut }, // respects scroll-padding-top in style.css
+      autoRaf: true,
+    })
+  : null;
+
+/* ---------------------------------------------------------------- floating navbar */
+// once the page scrolls, the header turns into a blurred, rounded pill floating over the content
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-floating", scrollY > 24);
+  addEventListener("scroll", update, { passive: true });
+  update();
+})();
+
 /* ---------------------------------------------------------------- scroll lock */
-const lock = (on) => { document.documentElement.style.overflow = on ? "hidden" : ""; };
+const lock = (on) => {
+  document.documentElement.style.overflow = on ? "hidden" : "";
+  if (lenis) on ? lenis.stop() : lenis.start();
+};
 
 /* ---------------------------------------------------------------- reel lightbox */
 const Reel = (() => {
@@ -196,6 +222,61 @@ const revealAll = (root = document) => {
   items.forEach((i) => io.observe(i));
 };
 
+/* ---------------------------------------------------------------- hand-drawn icons + notes */
+// <i data-doodle="bulb"></i> becomes a hand-drawn icon (js/doodles.js) that draws itself
+// stroke by stroke when it scrolls into view, then keeps a slight hand-drawn wobble.
+const doodle = (name) => `<svg class="doodle" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#boil)">${
+  (typeof DOODLES !== "undefined" && DOODLES[name] || []).map((d, k) => `<path pathLength="1" style="--k:${k}" d="${d}"/>`).join("")}</g></svg>`;
+
+const onceInView = (els, fn, margin = "0px 0px -10% 0px") => {
+  if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach(fn); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { io.unobserve(en.target); fn(en.target); }
+  }), { rootMargin: margin });
+  els.forEach((e) => io.observe(e));
+};
+
+const hydrateDoodles = (root = document) => {
+  if (!document.getElementById("boil")) {
+    document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="boil" filterUnits="userSpaceOnUse" x="-8" y="-8" width="64" height="64">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="1" result="noise">${reduceMotion ? "" :
+          '<animate attributeName="seed" values="1;2;3;4;5;6" dur="0.86s" repeatCount="indefinite" calcMode="discrete"/>'}</feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="boil-lg" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1" result="noise">${reduceMotion ? "" :
+          '<animate attributeName="seed" values="1;2;3;4;5;6" dur="0.9s" repeatCount="indefinite" calcMode="discrete"/>'}</feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="boil-me" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="noise">${reduceMotion ? "" :
+          '<animate attributeName="seed" values="3;4;5;6;7;8" dur="0.72s" repeatCount="indefinite" calcMode="discrete"/>'}</feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter></svg>`);
+  }
+  const els = [...root.querySelectorAll("[data-doodle]:not(.doodle-on)")];
+  els.forEach((el) => { el.innerHTML = doodle(el.dataset.doodle); el.classList.add("doodle-on"); });
+  onceInView(els, (el) => el.classList.add("drawn"));
+};
+
+// <span data-annotate="underline|circle|highlight|box"> gets a hand-drawn mark (rough-notation) when seen
+const annotateAll = (root = document) => {
+  if (typeof RoughNotation === "undefined") return;
+  const els = [...root.querySelectorAll("[data-annotate]")];
+  const ink = { highlight: "#b9f3cf", underline: "#7fe6a8", circle: "#17703f", box: "#17703f" };
+  // rough-notation places its SVG inside the parent, so the parent must be positioned
+  els.forEach((el) => { if (getComputedStyle(el.parentElement).position === "static") el.parentElement.style.position = "relative"; });
+  onceInView(els, (el) => {
+    const type = el.dataset.annotate;
+    RoughNotation.annotate(el, {
+      type, color: ink[type] || "#7fe6a8", strokeWidth: type === "underline" ? 4 : 2.5,
+      padding: type === "circle" ? [6, 4] : 3, iterations: type === "highlight" ? 1 : 2,
+      multiline: true, animate: !reduceMotion, animationDuration: 900,
+    }).show();
+  }, "0px 0px -20% 0px");
+};
+
 /* ---------------------------------------------------------------- project tiles */
 // renders tiles into `grid`; clicking one morphs its cover into the project's video frame
 const renderTiles = (grid, list, { eager = 6 } = {}) => {
@@ -239,3 +320,5 @@ const cornersSVG = () => `
   <div class="corners" aria-hidden="true"><i class="c-tl"></i><i class="c-tr"></i><i class="c-br"></i><i class="c-bl"></i></div>`;
 
 document.querySelectorAll("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
+hydrateDoodles();
+addEventListener("load", () => annotateAll()); // after fonts and images, so the marks sit in the right place
