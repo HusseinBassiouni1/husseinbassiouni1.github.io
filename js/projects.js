@@ -26,7 +26,7 @@ const SITE = {
   title: "Product & Brand Motion Designer",
   showreelVimeo: "1250816825",
   film: "one-door", // the film that plays by itself at the top of the home page
-  featured: ["techzone", "raneen", "marpick", "home-run"], // "Selected work" on the home page, in this order
+  featured: ["one-door", "techzone", "raneen", "marpick", "home-run", "rush-brush"], // "Selected work" on the home page, in this order
   // Brands slider on the home page: [file in img/brands/ (colour .svg + black -mono.svg), name, width/height of the logo]
   brands: [
     ["kia", "Kia", 4.23], ["trident", "Trident", 4.23], ["raneen", "Raneen", 2.21], ["obd", "OBD", 5.0],
@@ -58,6 +58,7 @@ const PROJECTS = [
     tools: ["Blender", "Python", "Premiere Pro", "Claude"],
     credits: "Unofficial fan film. Not affiliated with or endorsed by Sony Interactive Entertainment.",
     vimeo: ["1257654799"],
+    compact: true, // one-line header and intro, so the work shows sooner
     teaser: OD + "teaser.mp4", teaserSmall: OD + "teaser-sm.mp4",
     doors: [0, 2.87, 6.93, 8.03], // seconds in the teaser where triangle, square, circle and cross begin
     cover: "img/one-door/cover.jpg",
@@ -82,23 +83,23 @@ const PROJECTS = [
       ] },
       { loop: "process-ink", caption: "One drawing, three steps: a shade pass, then ink and acting, then the painted fair." },
 
-      { label: "From sheet to screen", title: "Drawn first, built second.", text: "Each boss started as a concept sheet made with ChatGPT. Then the solid bodies were built in Blender, and faces, hands and ink were drawn again for every single frame." },
-      [{ img: "sheet-madame", caption: "Madame Carousel, concept sheet" }, { img: "still-carousel", caption: "Madame Carousel, in the film" }],
+      { label: "From sheet to screen", title: "Drawn first, built second.", text: "A concept sheet, a solid body, then ink on every single frame." },
+      [{ img: "sheet-madame", caption: "Madame Carousel, concept sheet made with ChatGPT" }, { img: "still-carousel", caption: "Madame Carousel, in the film" }],
       [{ img: "sheet-static", caption: "Mr. Static" }, { img: "sheet-maestro", caption: "The Maestro" }, { img: "sheet-moon", caption: "The Moon" }],
       { loop: "process-cast", caption: "Under the ink they are simple solids. No faces: those are drawn." },
 
-      { label: "In the viewport", title: "It is all really there.", text: "The room is 900,000 polygons. The arcade is 1.3 million, and almost all of them are cubes." },
+      { label: "In the viewport", title: "It is all really there.", text: "900,000 polygons in the room, 1.3 million in the arcade." },
       { loop: "process-room", caption: "The opening move: wireframe, solid, final." },
       { img: "ui-arcade", caption: "The arcade in Blender. Every wave of the sea is made of cubes." },
       { loop: "process-gate", caption: "Flying into the square: same camera, three stages." },
       [{ img: "ui-room", caption: "The room" }, { img: "ui-cast", caption: "The cast" }],
 
-      { label: "Materials", title: "New rocket, old paint.", text: "Three painted maps make the rocket feel used: colour, wear and height. The room has its own set of woods, wool and metal." },
+      { label: "Materials", title: "New rocket, old paint.", text: "Painted colour, wear and height, plus wood, wool and metal." },
       { loop: "process-rocket", caption: "The rocket: 188,000 polygons, from wire to paint." },
       [{ img: "skin-colour", caption: "Colour" }, { img: "skin-wear", caption: "Wear" }, { img: "skin-height", caption: "Height" }],
       { balls: [["mat-walnut", "Walnut"], ["mat-floor", "Floor"], ["mat-blanket", "Wool"], ["mat-ceramic", "Ceramic"], ["mat-steel", "Steel"], ["mat-gold", "Foil"]] },
 
-      { label: "My notes", title: "Nine cuts before the last one.", text: "Most of the work was watching, saying no, and trying again." },
+      { label: "My notes", title: "Nine cuts before the last one.", text: "Most of the work was saying no and trying again." },
       { notes: [
         ["The space camera feels like a video game.", "Long lens. The camera stays put and the rocket crosses the frame."],
         ["The black hole looks fake.", "Out. A dark planet and one sunrise took its place."],

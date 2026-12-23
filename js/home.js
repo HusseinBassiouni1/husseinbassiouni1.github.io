@@ -136,7 +136,7 @@
     film.addEventListener("click", (e) => {
       if (!fp.vimeo.length || e.metaKey || e.ctrlKey || e.shiftKey) return; // no video link yet: go to the film's page
       e.preventDefault(); v.pause();
-      Reel.open({ from: film.querySelector(".film-screen"), poster: coverUrl(fp.cover), id: fp.vimeo[0], title: fp.name, closed: () => film.runLoop && film.runLoop() });
+      Reel.open({ from: film.querySelector(".film-screen"), poster: coverUrl(fp.cover), id: fp.vimeo[0], title: fp.name, closed: () => { location.href = `project.html?p=${fp.slug}#process`; } }); // after the film: how it was made
     });
   }
 

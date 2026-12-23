@@ -49,25 +49,25 @@
   }).join("");
 
   document.getElementById("project").innerHTML = `
-    <section class="p-head">
+    <section class="p-head${p.compact ? " p-compact" : ""}">
       <div class="p-crumb mono"><a href="work.html" class="link-u" style="position:relative">← All projects</a><span>${n2(i + 1)} / ${n2(PROJECTS.length)}</span></div>
       <h1 class="p-title">${esc(p.name)}</h1>
-      <dl class="p-meta mono">
+      ${p.compact ? `<p class="p-line mono"><span>${p.year}</span><span>${esc(p.type)}</span><span>${esc(p.role)}</span><span class="hide-sm">${p.tools.map(esc).join(", ")}</span></p>` : `<dl class="p-meta mono">
         <div><dt>Year</dt><dd>${p.year}</dd></div>
         <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
         <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
         <div><dt>Tools</dt><dd>${p.tools.map(esc).join(", ")}</dd></div>
-      </dl>
+      </dl>`}
     </section>
 
     ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${!p.vimeo.length && p.teaser ? `<div class="vframe">${cornersSVG()}<div class="vframe-inner"><video class="loop" muted loop playsinline poster="${coverUrl(p.cover)}" data-src="${p.teaser}" aria-label="${esc(p.name)} teaser"></video></div></div>` : (p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
 
-    <section class="p-short">
+    <section class="p-short${p.compact ? " p-compact" : ""}">
       <div class="p-short-head reveal">
         <span class="kicker hand">in short</span>
         <p class="p-lead">${esc(p.short || p.about[0])}</p>
       </div>
-      ${p.points ? `<ul class="icards icards-${Math.min(p.points.length, 3)}">${p.points.map((pt, k) => `
+      ${p.points && !p.compact ? `<ul class="icards icards-${Math.min(p.points.length, 3)}">${p.points.map((pt, k) => `
         <li class="reveal" style="transition-delay:${k * 90}ms"><i data-doodle="${pt.icon}" style="--delay:${.15 + k * .2}s"></i><b>${esc(pt.label)}</b><span>${esc(pt.text)}</span></li>`).join("")}
       </ul>` : ""}
       <div class="p-foot reveal">
@@ -106,7 +106,12 @@
     }), { rootMargin: "120px 0px" });
     loops.forEach((v) => io.observe(v));
   }
-  if (location.hash === "#process") document.getElementById("process")?.scrollIntoView();
+  if (location.hash === "#process") {
+    const jump = () => { if (!moved) document.getElementById("process")?.scrollIntoView(); };
+    let moved = false;
+    ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, () => (moved = true), { once: true, passive: true }));
+    jump(); document.fonts?.ready.then(jump); addEventListener("load", jump); // again once fonts have settled the layout
+  }
 
   // remember where we are so the grid can morph back
   sessionStorage.setItem("hb-last", p.slug);
