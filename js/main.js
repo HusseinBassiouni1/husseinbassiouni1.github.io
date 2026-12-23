@@ -108,8 +108,9 @@ const Reel = (() => {
       { duration: reverse ? 650 : 900, easing: reverse ? EASE_IO : EASE_OUT, direction: reverse ? "reverse" : "normal", fill: "both" });
   };
 
-  const open = ({ from = null, poster: posterSrc = "", id = SITE.showreelVimeo, closed = null } = {}) => {
+  const open = ({ from = null, poster: posterSrc = "", id = SITE.showreelVimeo, title = "Showreel", closed = null } = {}) => {
     if (isOpen) return;
+    root.setAttribute("aria-label", title); frame.title = title;
     isOpen = true; origin = from; onClose = closed;
     poster.src = posterSrc || thumbUrl(PROJECTS[0], "reel");
     box.classList.remove("loaded");

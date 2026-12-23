@@ -25,6 +25,7 @@ const SITE = {
   name: "Hussein Bassiouni",
   title: "Product & Brand Motion Designer",
   showreelVimeo: "1250816825",
+  film: "one-door", // the film that plays by itself at the top of the home page
   featured: ["techzone", "raneen", "marpick", "home-run"], // "Selected work" on the home page, in this order
   // Brands slider on the home page: [file in img/brands/ (colour .svg + black -mono.svg), name, width/height of the logo]
   brands: [
@@ -46,7 +47,73 @@ const SITE = {
 const IMG = "https://mir-s3-cdn-cf.behance.net/project_modules/";
 const COVER = "https://mir-s3-cdn-cf.behance.net/projects/";
 
+const OD = "img/one-door/";
 const PROJECTS = [
+  {
+    slug: "one-door",
+    name: "One Door",
+    type: "Fan Film",
+    year: 2026,
+    role: "Concept, direction, edit",
+    tools: ["Blender", "Python", "Premiere Pro", "Claude"],
+    credits: "Unofficial fan film. Not affiliated with or endorsed by Sony Interactive Entertainment.",
+    vimeo: ["1257654799"],
+    teaser: OD + "teaser.mp4", teaserSmall: OD + "teaser-sm.mp4",
+    doors: [0, 2.87, 6.93, 8.03], // seconds in the teaser where triangle, square, circle and cross begin
+    cover: "img/one-door/cover.jpg",
+    short: "Every PlayStation button is a door.",
+    points: [
+      { icon: "bulb", label: "Idea", text: "One missile, four buttons, three worlds. You never know where you land." },
+      { icon: "layers", label: "Style", text: "A real room, a voxel arcade, an ink cartoon, then silent space." },
+      { icon: "play", label: "Motion", text: "Every world has its own rules for camera, light and speed." },
+    ],
+    about: [
+      "One Door is a 71 second fan film about PlayStation Plus. A missile flies out of a controller, crashes through an arcade world, picks a fight with a 1930s style cartoon, and ends up alone in space.",
+      "The idea. The four buttons are the four doors. The triangle opens the arcade, the square leads to the cartoon, the circle is the moon's mouth, and the cross is the star at the end.",
+      "How it was made. I directed it shot by shot and built it with Claude as my AI production partner: the scenes are written in code and rendered in Blender, then edited in Premiere Pro. The first character sheets and the painted cartoon backgrounds were made with ChatGPT. Room models and textures come from Poly Haven.",
+      "Music, in order: Greater Together (Marvel's Spider-Man 2), Derezzed by Daft Punk, Sing, Sing, Sing by Benny Goodman, Genesis by Grimes. All music belongs to its owners.",
+    ],
+    galleryLabel: "How it was made",
+    gallery: [
+      { label: "The cast", title: "Five troublemakers.", text: "All of them can blink, laugh, panic and fall apart." },
+      { cast: [
+        ["cast-mis", "The Missile", "Goes first, thinks later."], ["cast-tv", "Mr. Static", "Laughs at his own jokes."], ["cast-mad", "Madame Carousel", "Never misses a note."],
+        ["cast-mae", "The Maestro", "Do not interrupt him."], ["cast-moon", "The Moon", "Looks friendly."],
+      ] },
+      { loop: "process-ink", caption: "One drawing, three steps: a shade pass, then ink and acting, then the painted fair." },
+
+      { label: "From sheet to screen", title: "Drawn first, built second.", text: "Each boss started as a concept sheet made with ChatGPT. Then the solid bodies were built in Blender, and faces, hands and ink were drawn again for every single frame." },
+      [{ img: "sheet-madame", caption: "Madame Carousel, concept sheet" }, { img: "still-carousel", caption: "Madame Carousel, in the film" }],
+      [{ img: "sheet-static", caption: "Mr. Static" }, { img: "sheet-maestro", caption: "The Maestro" }, { img: "sheet-moon", caption: "The Moon" }],
+      { loop: "process-cast", caption: "Under the ink they are simple solids. No faces: those are drawn." },
+
+      { label: "In the viewport", title: "It is all really there.", text: "The room is 900,000 polygons. The arcade is 1.3 million, and almost all of them are cubes." },
+      { loop: "process-room", caption: "The opening move: wireframe, solid, final." },
+      { img: "ui-arcade", caption: "The arcade in Blender. Every wave of the sea is made of cubes." },
+      { loop: "process-gate", caption: "Flying into the square: same camera, three stages." },
+      [{ img: "ui-room", caption: "The room" }, { img: "ui-cast", caption: "The cast" }],
+
+      { label: "Materials", title: "New rocket, old paint.", text: "Three painted maps make the rocket feel used: colour, wear and height. The room has its own set of woods, wool and metal." },
+      { loop: "process-rocket", caption: "The rocket: 188,000 polygons, from wire to paint." },
+      [{ img: "skin-colour", caption: "Colour" }, { img: "skin-wear", caption: "Wear" }, { img: "skin-height", caption: "Height" }],
+      { balls: [["mat-walnut", "Walnut"], ["mat-floor", "Floor"], ["mat-blanket", "Wool"], ["mat-ceramic", "Ceramic"], ["mat-steel", "Steel"], ["mat-gold", "Foil"]] },
+
+      { label: "My notes", title: "Nine cuts before the last one.", text: "Most of the work was watching, saying no, and trying again." },
+      { notes: [
+        ["The space camera feels like a video game.", "Long lens. The camera stays put and the rocket crosses the frame."],
+        ["The black hole looks fake.", "Out. A dark planet and one sunrise took its place."],
+        ["The light comes up all at once.", "The dawn now takes its time."],
+        ["It moves too smooth. I want frame by frame.", "Bodies stretch, squash and shake, and the ink is redrawn every frame."],
+        ["If something has no job, cut it.", "The boss names, a cameraman and a whole space shot are gone."],
+      ] },
+      { label: "Cut", title: "What didn't make it.", text: "Good pictures, wrong film." },
+      [{ img: "cut-bw", caption: "The cartoon, first version" }, { img: "cut-cameraman", caption: "The cameraman in the helicopter" }],
+      [{ img: "cut-toy", caption: "The rocket when it was still a toy" }, { img: "cut-hole", caption: "The black hole" }],
+
+      { label: "Frames", title: "The four doors.", text: "Triangle, square, circle, cross." },
+      { img: "still-blast" }, [{ img: "still-controller" }, { img: "still-moon" }], { img: "still-sunrise" },
+    ],
+  },
   {
     slug: "techzone",
     name: "Techzone",

@@ -688,3 +688,93 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .brand-list { flex-wrap: wrap; justify-content: center; row-gap: 36px; }
   .brand-list[aria-hidden] { display: none; }
 }
+
+/* =================================================================
+   HOME — THE NEW FILM: plays by itself, the showreel beside it
+   ================================================================= */
+.opener { padding: clamp(6px, 1.6vh, 18px) var(--pad) clamp(28px, 6vh, 64px); }
+.op-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(16px, 2.6vh, 26px); }
+.op-head h2 { margin: 0; font: 800 clamp(38px, 5.5vw, 92px)/.92 var(--f-display); letter-spacing: -.06em; }
+.op-head .link-u { position: relative; padding: 6px 0; font: 500 15px/1 var(--f-display); }
+.op-grid { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: clamp(22px, 2.8vw, 48px); align-items: stretch; }
+
+.film { position: relative; display: block; aspect-ratio: 16 / 9; align-self: start; }
+.film-screen { position: absolute; inset: 14px; overflow: hidden; border-radius: 8px; background: #0c0e0c; }
+.film-screen video, .film-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s ease, transform 1.4s var(--ease-out); }
+.film.playing .film-screen img { opacity: 0; }
+.film-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.34), transparent 24%, transparent 62%, rgba(0,0,0,.62)); }
+.film .corners i { transition: transform .6s var(--ease-out); }
+.film-tag, .film-cta, .film-doors { position: absolute; z-index: 1; color: #fff; pointer-events: none; }
+.film-tag { top: 32px; left: 34px; display: flex; align-items: center; gap: 10px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.film .play-hint { opacity: 1; scale: 1; }
+.film-cta { left: 34px; bottom: 32px; display: flex; align-items: baseline; gap: 12px; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
+.film-cta b { font: 700 clamp(18px, 1.9vw, 28px)/1 var(--f-display); letter-spacing: -.035em; }
+.film-cta .mono { color: var(--green); }
+.film-doors { right: 34px; bottom: 30px; display: flex; gap: clamp(8px, 1vw, 14px); }
+.film-doors svg { width: clamp(20px, 2vw, 28px); aspect-ratio: 1; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; opacity: .42; transition: opacity .25s, scale .5s var(--ease-out), stroke .25s; }
+.film-doors svg.on { opacity: 1; stroke: var(--green); scale: 1.25; }
+@media (hover: hover) and (pointer: fine) {
+  .film:hover .play-hint { scale: 1.16; }
+  .film:hover .film-screen video { transform: scale(1.03); }
+  .film:hover .c-tl { transform: translate(-6px, -6px); } .film:hover .c-tr { transform: translate(6px, -6px); }
+  .film:hover .c-br { transform: translate(6px, 6px); } .film:hover .c-bl { transform: translate(-6px, 6px); }
+}
+
+.op-side { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 14px 0; }
+.op-text p { margin: 0 0 18px; font: 600 clamp(18px, 1.55vw, 25px)/1.25 var(--f-display); letter-spacing: -.025em; }
+.op-text .btn { --s: 22px; }
+.op-reel .kicker { font-size: clamp(22px, 2vw, 30px); margin-bottom: 10px; }
+.op-side .frame { width: 100%; }
+.op-side .frame-screen, .op-side .hud, .op-side .frame-veil { inset: 10px; }
+.op-side .hud .br, .op-side .hud .tr, .op-side .hud .bl { display: none; }
+.op-side .play-hint { width: 54px; }
+.op-side .play-label { top: calc(50% + 38px); font-size: 11px; }
+
+/* the name and portrait wait until they are on screen, then draw themselves */
+.hero2:not(.go) *, .hero2:not(.go) *::before { animation-play-state: paused; }
+
+/* =================================================================
+   PROJECT — PROCESS: loops, cast, materials, notes
+   ================================================================= */
+#process { scroll-margin-top: 96px; }
+.fig { margin: 0; min-width: 0; }
+.fig img, .fig video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--soft); }
+.fig video { aspect-ratio: 16 / 9; }
+.fig figcaption { padding: 10px 2px 4px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.vframe-inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gallery .row { align-items: start; }
+.cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+.cast video { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radius); background: var(--soft); margin-bottom: 12px; }
+.cast b { display: block; font: 700 clamp(17px, 1.4vw, 22px)/1.15 var(--f-display); letter-spacing: -.03em; }
+.cast span { color: var(--muted); font-size: 15px; }
+.balls { list-style: none; margin: 0; padding: clamp(20px, 3vw, 44px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 40px); background: var(--soft); border-radius: var(--radius); }
+.balls li { display: grid; justify-items: center; gap: 12px; }
+.balls img { background: none; border-radius: 0; }
+.balls span { color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.notes li { --s: 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: center; padding: clamp(16px, 2.2vh, 24px) 0; border-bottom: 1px solid var(--line); }
+.notes q { quotes: "“" "”"; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.08; color: var(--green-deep); }
+.notes span { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--ink-2); }
+
+@media (max-width: 980px) {
+  .op-grid { grid-template-columns: 1fr; }
+  .op-side { padding: 0; gap: 30px; }
+  .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .op-head .link-u { display: none; }
+  .op-head h2 span { display: block; }
+  .film { margin: 0 calc(var(--pad) * -.5); }
+  .film-screen { inset: 10px; }
+  .film-tag { top: 20px; left: 22px; font-size: 10px; } .film-cta { left: 22px; bottom: 21px; } .film-doors { right: 22px; bottom: 20px; }
+  .film-doors svg { width: 17px; }
+  .film .play-hint { width: 56px; }
+  .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cast li:first-child { grid-column: 1 / -1; }
+  .cast li:first-child video { aspect-ratio: 16 / 10; object-fit: cover; }
+  .balls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .notes li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .notes li [data-doodle] { display: none; }
+  .gallery .row { grid-template-columns: 1fr; }
+}
+.opener + .hero2 { min-height: 0; padding-top: clamp(8px, 2vh, 24px); }

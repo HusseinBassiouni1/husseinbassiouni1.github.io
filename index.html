@@ -29,7 +29,7 @@
   <header class="site-header">
     <a class="wordmark" href="index.html">Hussein Bassiouni<i>.</i></a>
     <nav class="nav" aria-label="Main">
-      <a href="#reel" class="hide-sm">Showreel</a>
+      <a href="#reel" data-reel class="hide-sm">Showreel</a>
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
       <button type="button" data-contact>Contact</button>
@@ -37,6 +37,48 @@
   </header>
 
   <main class="home">
+    <!-- the first thing on the site: the newest film plays by itself, the showreel sits beside it -->
+    <section class="opener" aria-labelledby="film-title">
+      <div class="op-head">
+        <div><span class="kicker hand">new film, just out</span><h2 id="film-title">One door. <span>Hundreds of worlds.</span></h2></div>
+        <a href="work.html" class="link-u"><span id="count"></span> ↗</a>
+      </div>
+      <div class="op-grid">
+        <a class="film" id="film" href="project.html?p=one-door" data-cursor="Watch" aria-label="Watch the film One Door, with sound">
+          <div class="film-screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><img src="img/one-door/cover.jpg" alt="A pink missile flying through an arcade world, a cartoon fair and space" fetchpriority="high"></div>
+          <span class="film-tag mono"><span class="rec-dot"></span>Unofficial fan film</span>
+          <span class="play-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#0f110e"/></svg></span>
+          <span class="film-cta" aria-hidden="true"><b>Watch it with sound</b><span class="mono">1:11</span></span>
+          <span class="film-doors" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4.5 21 20H3z"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/></svg><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </span>
+        </a>
+        <aside class="op-side" id="reel">
+          <div class="op-text">
+            <p>A missile leaves a controller and crashes through three worlds. Every button is a door.</p>
+            <a class="btn" href="project.html?p=one-door#process" data-cursor="Look"><i data-doodle="cube"></i>See how it was made</a>
+          </div>
+          <div class="op-reel">
+            <span class="kicker hand">and the showreel</span>
+            <div class="frame" id="frame">
+              <button class="frame-btn" type="button" aria-label="Play showreel">
+                <div class="frame-screen" id="screen"></div>
+                <div class="frame-veil" aria-hidden="true"></div>
+                <div class="hud mono" aria-hidden="true">
+                  <span class="tl"><span class="rec-dot"></span>REC</span>
+                  <span class="tr">Showreel <span data-year></span></span>
+                  <span class="bl title" id="hud-title"></span>
+                  <span class="br" id="tc">00:00:00:00</span>
+                </div>
+                <span class="play-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#0f110e"/></svg></span>
+                <span class="play-label mono" aria-hidden="true">Play showreel<span id="reel-length" data-reel-length></span></span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <section class="hero2">
       <div class="hero-text">
         <span class="kicker hand">hi, I'm</span>
@@ -96,28 +138,6 @@
       </div>
     </section>
 
-    <section class="reel" id="reel" aria-labelledby="reel-title">
-      <div class="section-head reveal">
-        <div><span class="kicker hand">press play</span><h2 id="reel-title">Showreel</h2></div>
-        <a href="work.html" class="link-u"><span id="count"></span> ↗</a>
-      </div>
-      <div class="stage">
-        <div class="frame" id="frame">
-          <button class="frame-btn" type="button" aria-label="Play showreel">
-            <div class="frame-screen" id="screen"></div>
-            <div class="frame-veil" aria-hidden="true"></div>
-            <div class="hud mono" aria-hidden="true">
-              <span class="tl"><span class="rec-dot"></span>REC</span>
-              <span class="tr">Showreel <span data-year></span></span>
-              <span class="bl title" id="hud-title"></span>
-              <span class="br" id="tc">00:00:00:00</span>
-            </div>
-            <span class="play-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#0f110e"/></svg></span>
-            <span class="play-label mono" aria-hidden="true">Play showreel<span id="reel-length" data-reel-length></span></span>
-          </button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <section class="brands" aria-labelledby="brands-title">

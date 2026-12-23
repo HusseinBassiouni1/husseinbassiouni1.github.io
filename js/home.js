@@ -97,13 +97,48 @@
     if (first.complete) res(); else { first.onload = first.onerror = res; setTimeout(res, 1800); }
   });
 
+  const heroIn = () => {
+  hero.classList.add("go");
   chars.forEach((c, i) => c.animate(
     [{ transform: "translateY(105%)" }, { transform: "translateY(0)" }],
     { duration: 1000 * k || 1, delay: (150 + i * 32) * k, easing: EASE_OUT, fill: "forwards" }));
 
-  document.querySelectorAll(".site-header, .hero-text .kicker, .hero-role, .hero-line, .hero-cta").forEach((el, i) => el.animate(
+  hero.querySelectorAll(".hero-text .kicker, .hero-role, .hero-line, .hero-cta").forEach((el, i) => el.animate(
     [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-    { duration: 900 * k || 1, delay: (i < 3 ? 100 + i * 120 : 700 + i * 120) * k, easing: EASE_OUT, fill: "backwards" }));
+    { duration: 900 * k || 1, delay: (100 + i * 120) * k, easing: EASE_OUT, fill: "backwards" }));
+  };
+  const hero = document.querySelector(".hero2");
+  onceInView([hero], heroIn, "0px 0px -22% 0px"); // the name builds itself when the visitor gets to it
+
+  /* ---- the new film: a silent loop that plays while it is on screen; a click opens the film with sound ---- */
+  document.querySelectorAll(".site-header, .op-head, .film, .op-side").forEach((el, i) => el.animate(
+    [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+    { duration: 900 * k || 1, delay: (60 + i * 110) * k, easing: EASE_OUT, fill: "backwards" }));
+  const film = document.getElementById("film"), fp = PROJECTS.find((p) => p.slug === SITE.film);
+  if (film && fp) {
+    film.insertAdjacentHTML("beforeend", cornersSVG());
+    const v = film.querySelector("video"), doors = [...film.querySelectorAll(".film-doors svg")];
+    v.muted = true;
+    if (!reduceMotion) {
+      v.src = innerWidth < 760 ? fp.teaserSmall : fp.teaser;
+      v.addEventListener("playing", () => film.classList.add("playing"), { once: true });
+      // each door lights up when the film goes through it
+      (function light() {
+        if (!v.paused) { const now = fp.doors.filter((t) => v.currentTime >= t).length - 1; doors.forEach((d, i) => d.classList.toggle("on", i === now)); }
+        requestAnimationFrame(light);
+      })();
+      let seen = false;
+      const run = () => (seen && !document.hidden && !Reel.isOpen ? v.play().catch(() => {}) : v.pause());
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .15 }).observe(film);
+      document.addEventListener("visibilitychange", run);
+      film.runLoop = run;
+    }
+    film.addEventListener("click", (e) => {
+      if (!fp.vimeo.length || e.metaKey || e.ctrlKey || e.shiftKey) return; // no video link yet: go to the film's page
+      e.preventDefault(); v.pause();
+      Reel.open({ from: film.querySelector(".film-screen"), poster: coverUrl(fp.cover), id: fp.vimeo[0], title: fp.name, closed: () => film.runLoop && film.runLoop() });
+    });
+  }
 
   /* ---- hero art: photo, doodles that float and follow the pointer a little ---- */
   const art = document.querySelector(".hero-art");
@@ -143,7 +178,7 @@
     });
   });
   };
-  onceInView([frame], startReel, "0px 0px -25% 0px");
+  onceInView([frame], startReel, "0px 0px -12% 0px");
 
   /* ---- tilt toward the pointer ---- */
   if (finePointer && !reduceMotion) {

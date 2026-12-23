@@ -22,14 +22,27 @@
       </div>
     </div>`;
 
+  // silent loops (they play while they are on screen) and pictures with a caption, files in the project's own folder
+  const dir = p.cover.replace(/[^/]*$/, "");
+  const cap = (t) => (t ? `<figcaption>${esc(t)}</figcaption>` : "");
+  const loop = (name, alt) => `<video class="loop" muted loop playsinline preload="none" poster="${dir}${name}.webp" data-src="${dir}${name}.mp4" aria-label="${esc(alt)}"></video>`;
+  const fig = (g, cls = " reveal") => g.loop
+    ? `<figure class="fig${cls}">${loop(g.loop, g.caption || p.name)}${cap(g.caption)}</figure>`
+    : `<figure class="fig${cls}"><img src="${dir}${g.img}.webp" alt="${esc(g.caption || p.name + " frame")}" loading="lazy" decoding="async">${cap(g.caption)}</figure>`;
+
   const img = (src) => `<img class="reveal" src="${imgUrl(src)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`;
   const gallery = p.gallery.map((g) => {
+    if (g.loop || g.img) return fig(g);
+    if (g.cast) return `<ul class="cast">${g.cast.map(([f, n, t], k) => `<li class="reveal" style="transition-delay:${k * 80}ms">${loop(f, n)}<b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`;
+    if (g.balls) return `<ul class="balls reveal">${g.balls.map(([f, n]) => `<li><img src="${dir}${f}.webp" alt="" loading="lazy" decoding="async"><span class="mono">${esc(n)}</span></li>`).join("")}</ul>`;
+    if (g.notes) return `<ul class="notes">${g.notes.map(([q, a], k) => `<li class="reveal"><q class="hand">${esc(q)}</q><i data-doodle="arrow-right" style="--delay:.3s"></i><span>${esc(a)}</span></li>`).join("")}</ul>`;
     // a written block: { label, title, text }
     if (typeof g === "object" && !Array.isArray(g)) return `
       <div class="g-text reveal">
         <div><span class="mono">${esc(g.label || "")}</span>${g.title ? `<h3>${esc(g.title)}</h3>` : ""}</div>
         <p>${esc(g.text)}</p>
       </div>`;
+    if (Array.isArray(g) && typeof g[0] === "object") return `<div class="row reveal">${g.map((x) => fig(x, "")).join("")}</div>`;
     if (Array.isArray(g)) return `<div class="row reveal">${g.map((s) => `<img src="${imgUrl(s)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`).join("")}</div>`;
     if (g.startsWith("v:")) return !p.videosInGallery && p.vimeo.includes(g.slice(2)) ? "" : video(g.slice(2), false);
     return img(g);
@@ -47,7 +60,7 @@
       </dl>
     </section>
 
-    ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${(p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
+    ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${!p.vimeo.length && p.teaser ? `<div class="vframe">${cornersSVG()}<div class="vframe-inner"><video class="loop" muted loop playsinline poster="${coverUrl(p.cover)}" data-src="${p.teaser}" aria-label="${esc(p.name)} teaser"></video></div></div>` : (p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
 
     <section class="p-short">
       <div class="p-short-head reveal">
@@ -66,7 +79,7 @@
       </div>
     </section>
 
-    ${gallery ? `<p class="gallery-label mono">${p.videosInGallery ? "The films" : "Frames &amp; process"}</p><section class="gallery">${gallery}</section>` : ""}
+    ${gallery ? `<p class="gallery-label mono" id="process">${p.galleryLabel ? esc(p.galleryLabel) : p.videosInGallery ? "The films" : "Frames &amp; process"}</p><section class="gallery">${gallery}</section>` : ""}
 
     <a class="next" href="project.html?p=${next.slug}" data-cursor="Next">
       <div><span class="mono">Next project</span><span class="next-name">${esc(next.name)}</span></div>
@@ -82,6 +95,18 @@
     fIframe.style.transition = "opacity .6s";
     fIframe.addEventListener("load", () => { fIframe.style.opacity = "1"; setTimeout(() => poster.remove(), 700); });
   }
+
+  // loops load and play only while they are on screen
+  const loops = [...document.querySelectorAll("video.loop")];
+  if (loops.length && !reduceMotion) {
+    const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) return v.pause();
+      if (!v.src) { v.muted = true; v.src = v.dataset.src; }
+      v.play().catch(() => {});
+    }), { rootMargin: "120px 0px" });
+    loops.forEach((v) => io.observe(v));
+  }
+  if (location.hash === "#process") document.getElementById("process")?.scrollIntoView();
 
   // remember where we are so the grid can morph back
   sessionStorage.setItem("hb-last", p.slug);
