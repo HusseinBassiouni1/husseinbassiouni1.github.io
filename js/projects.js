@@ -23,7 +23,7 @@
 
 const SITE = {
   name: "Hussein Bassiouni",
-  title: "Product & Brand Motion Designer",
+  title: "Director & Motion Designer",
   showreelVimeo: "1250816825",
   film: "one-door", // the film that plays by itself at the top of the home page
   featured: ["one-door", "techzone", "raneen", "marpick", "home-run", "rush-brush"], // "Selected work" on the home page, in this order
