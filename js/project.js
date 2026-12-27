@@ -13,21 +13,22 @@
   meta.name = "description"; meta.content = p.about[0];
   document.head.appendChild(meta);
 
-  const video = (id, first) => `
+  const dir = p.cover.replace(/[^/]*$/, "");
+  const video = (id, first, film) => `
     <div class="vframe${first ? "" : " reveal"}">
       ${cornersSVG()}
       <div class="vframe-inner">
-        ${first ? `<img src="${coverUrl(p.cover)}" alt="" class="v-poster">` : ""}
-        ${id ? `<iframe src="${vimeoSrc(id)}" title="${esc(p.name)} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ${first ? "" : 'loading="lazy"'}></iframe>` : ""}
+        ${first || film ? `<img src="${film ? `${dir}${film.poster}.webp` : coverUrl(p.cover)}" alt="" class="v-poster">` : ""}
+        ${id ? `<iframe src="${vimeoSrc(id)}" title="${esc(film ? film.name : p.name)} video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ${first || film ? "" : 'loading="lazy"'}></iframe>` : ""}
       </div>
+      ${film ? `<p class="v-name"><b>${esc(film.name)}</b><span>${esc(film.by)}</span><span class="mono">${esc(film.length)}</span></p>` : ""}
     </div>`;
 
   // silent loops (they play while they are on screen) and pictures with a caption, files in the project's own folder
-  const dir = p.cover.replace(/[^/]*$/, "");
   const cap = (t) => (t ? `<figcaption>${esc(t)}</figcaption>` : "");
-  const loop = (name, alt) => `<video class="loop" muted loop playsinline preload="none" poster="${dir}${name}.webp" data-src="${dir}${name}.mp4" aria-label="${esc(alt)}"></video>`;
+  const loop = (name, alt, ratio) => `<video class="loop"${ratio ? ` style="aspect-ratio:${ratio}"` : ""} muted loop playsinline preload="none" poster="${dir}${name}.webp" data-src="${dir}${name}.mp4" aria-label="${esc(alt)}"></video>`;
   const fig = (g, cls = " reveal") => g.loop
-    ? `<figure class="fig${cls}">${loop(g.loop, g.caption || p.name)}${cap(g.caption)}</figure>`
+    ? `<figure class="fig${cls}">${loop(g.loop, g.caption || p.name, g.ratio)}${cap(g.caption)}</figure>`
     : `<figure class="fig${cls}"><img src="${dir}${g.img}.webp" alt="${esc(g.caption || p.name + " frame")}" loading="lazy" decoding="async">${cap(g.caption)}</figure>`;
 
   const img = (src) => `<img class="reveal" src="${imgUrl(src)}" alt="${esc(p.name)} frame" loading="lazy" decoding="async">`;
@@ -60,7 +61,7 @@
       </dl>`}
     </section>
 
-    ${p.videosInGallery ? "" : `<section class="p-video" aria-label="Video">${!p.vimeo.length && p.teaser ? `<div class="vframe">${cornersSVG()}<div class="vframe-inner"><video class="loop" muted loop playsinline poster="${coverUrl(p.cover)}" data-src="${p.teaser}" aria-label="${esc(p.name)} teaser"></video></div></div>` : (p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0)).join("")}</section>`}
+    ${p.videosInGallery ? "" : `<section class="p-video${p.films ? " p-duo" : ""}" aria-label="Video">${!p.vimeo.length && p.teaser ? `<div class="vframe">${cornersSVG()}<div class="vframe-inner"><video class="loop" muted loop playsinline poster="${coverUrl(p.cover)}" data-src="${p.teaser}" aria-label="${esc(p.name)} teaser"></video></div></div>` : (p.vimeo.length ? p.vimeo : [null]).map((id, k) => video(id, k === 0, p.films?.[k])).join("")}</section>`}
 
     <section class="p-short${p.compact ? " p-compact" : ""}">
       <div class="p-short-head reveal">
@@ -86,15 +87,14 @@
       <img src="${thumbUrl(next)}" ${fallback(coverUrl(next.cover))} alt=""${next.coverPos ? ` style="object-position:${next.coverPos}"` : ""} loading="lazy">
     </a>`;
 
-  // first video: poster until the player is ready
-  const first = document.querySelector(".p-video .vframe-inner");
-  const fIframe = first?.querySelector("iframe");
-  const poster = first?.querySelector(".v-poster");
-  if (fIframe && poster) {
-    fIframe.style.opacity = "0";
-    fIframe.style.transition = "opacity .6s";
-    fIframe.addEventListener("load", () => { fIframe.style.opacity = "1"; setTimeout(() => poster.remove(), 700); });
-  }
+  // poster until the player is ready
+  document.querySelectorAll(".p-video .vframe-inner").forEach((box) => {
+    const player = box.querySelector("iframe"), poster = box.querySelector(".v-poster");
+    if (!player || !poster) return;
+    player.style.opacity = "0";
+    player.style.transition = "opacity .6s";
+    player.addEventListener("load", () => { player.style.opacity = "1"; setTimeout(() => poster.remove(), 700); });
+  });
 
   // loops load and play only while they are on screen
   const loops = [...document.querySelectorAll("video.loop")];

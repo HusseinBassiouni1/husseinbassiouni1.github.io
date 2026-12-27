@@ -25,7 +25,6 @@ const SITE = {
   name: "Hussein Bassiouni",
   title: "Director & Motion Designer",
   showreelVimeo: "1250816825",
-  film: "one-door", // the film that plays by itself at the top of the home page
   featured: ["one-door", "techzone", "raneen", "marpick", "home-run", "rush-brush"], // "Selected work" on the home page, in this order
   // Brands slider on the home page: [file in img/brands/ (colour .svg + black -mono.svg), name, width/height of the logo]
   brands: [
@@ -47,8 +46,72 @@ const SITE = {
 const IMG = "https://mir-s3-cdn-cf.behance.net/project_modules/";
 const COVER = "https://mir-s3-cdn-cf.behance.net/projects/";
 
-const OD = "img/one-door/";
+const OD = "img/one-door/", TS = "img/two-songs/";
 const PROJECTS = [
+  {
+    slug: "two-songs",
+    name: "Two Songs",
+    type: "Fan Films",
+    year: 2026,
+    role: "Concept, direction, animation",
+    tools: ["Blender", "Python", "Claude"],
+    credits: "Unofficial fan films. Not affiliated with Cigarettes After Sex or JadaL.",
+    vimeo: ["1258089532", "1258089533"], // Sesame Syrup, Yomain w Leila
+    films: [ // one line under each video, same order, with its poster in img/two-songs/
+      { poster: "film-cas", name: "Sesame Syrup", by: "Cigarettes After Sex", length: "0:21" },
+      { poster: "film-yom", name: "Yomain w Leila", by: "JadaL", length: "0:34" },
+    ],
+    compact: true,
+    teaser: TS + "teaser.mp4", teaserSmall: TS + "teaser-sm.mp4",
+    cover: "img/two-songs/cover.jpg",
+    short: "One whispers, one burns.",
+    points: [
+      { icon: "bulb", label: "Idea", text: "Two songs I love, two guitar players, one way of painting." },
+      { icon: "brush", label: "Look", text: "Black and grey for one, full colour for the other." },
+      { icon: "play", label: "Motion", text: "Every note and every hit comes from the real song." },
+    ],
+    about: [
+      "Two short fan films about two songs I love: Sesame Syrup by Cigarettes After Sex, and Yomain w Leila by JadaL.",
+      "Sesame Syrup is the quiet one. Black and grey, a lot of empty dark, and pure white only for the thing that rings or burns: a string, a drum hit, the tip of a cigarette.",
+      "Yomain w Leila is the loud one. It starts in blue with one lit window, and the colours heat up with the solo: blue, pink, red, then fire, until the whole city is awake.",
+      "How they were made. I directed them shot by shot and built them with Claude as my AI production partner: flat painted shapes, layered in Blender, posed on twos and cut to the real notes and drum hits. ChatGPT made reference pictures for pose and mood; everything on screen was drawn again. The sea, flower and sky behind the guitar started as Pexels footage.",
+      "Guitar references: wooram for Sesame Syrup and Mikha MT (@mikhamt3124) for Yomain w Leila, both on YouTube. All music belongs to its owners.",
+    ],
+    galleryLabel: "How it was made",
+    gallery: [
+      { label: "Two moods", title: "Same shot, two songs.", text: "A hand, a drum, a player. The song decides everything else." },
+      [{ loop: "cas-hand" }, { loop: "yom-hand" }],
+      [{ loop: "cas-drum" }, { loop: "yom-drum" }],
+      [{ loop: "cas-player", caption: "Sesame Syrup: almost still." }, { loop: "yom-player", caption: "Yomain w Leila: he throws himself back." }],
+
+      { label: "Sesame Syrup", title: "It started with a sketch.", text: "Then flat shapes, dry brush, and only one white thing at a time." },
+      [{ img: "sketch", caption: "My first sketch" }, { img: "sketch-film", caption: "The same hand, in the film" }],
+      { loop: "cas-build", caption: "145 pieces, stacked like cut paper. Then it plays." },
+      { loop: "cas-layers", caption: "The last shot from the side: 257 flat layers in Blender." },
+      { loop: "cas-sea", caption: "Real sea, then grey, then flat shapes, then brush. It appears behind the guitar on a drum hit." },
+      [{ loop: "ui-cas-hand", caption: "Every finger posed for every note" }, { loop: "ui-cas-drum", caption: "Wrist, grip, stick" }],
+
+      { label: "Yomain w Leila", title: "Then someone turned the colour on.", text: "A fast solo, 14 animated scenes and 95,251 keyframes." },
+      [{ img: "ref-hand", caption: "Reference for pose and mood, made with ChatGPT" }, { img: "ref-hand-film", caption: "Drawn again in Blender, fingers checked against the real tab" }],
+      { loop: "yom-depth", caption: "It looks flat. It is not: every layer sits at its own depth, and keeps playing." },
+      { loop: "yom-moods", caption: "One drum, four moods. The colours heat up with the solo." },
+      [{ loop: "ui-yom-cym", ratio: "1080 / 1220", caption: "The cymbal, from above" }, { loop: "ui-yom-drum", ratio: "1080 / 1220", caption: "The big hit" }],
+
+      { label: "My notes", title: "Five versions each.", text: "Watch it, find what feels wrong, draw it again." },
+      { notes: [
+        ["The dot on the string feels like a tutorial.", "Out. The white line just ends under the finger."],
+        ["Everything is good except the man in the hat.", "A mountain under clouds took his place."],
+        ["Too many houses.", "Ten rows became six, and the city could breathe."],
+        ["The player feels still.", "Now he breathes in blue, nods in violet and lets go in red."],
+        ["In the last shot he looks at us.", "His head was drawn again from behind. He looks at the city."],
+      ] },
+      { label: "Cut", title: "What didn't make it.", text: "The first look for the quiet film. Three posters, no feeling." },
+      [{ img: "cut-1" }, { img: "cut-2" }, { img: "cut-3" }],
+
+      { label: "Frames", title: "Quiet, then loud.", text: "Stills from both films." },
+      { img: "still-cas-split" }, [{ img: "still-yom-kick" }, { img: "still-yom-cymbal" }], { img: "still-cas-player" }, { img: "still-yom-finale" },
+    ],
+  },
   {
     slug: "one-door",
     name: "One Door",
